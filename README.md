@@ -55,6 +55,7 @@ La ventaja de ngrok es que proporciona automáticamente HTTPS y es accesible desd
     "StatusDate": "2024-06-01T14:30:00"
   }
 }
+
 ## Licencia
 
 Este proyecto está bajo la Licencia MIT.

@@ -28,6 +28,7 @@ namespace WebhookTransoftweb.Controllers
 
 			var appendOK = false;
 
+			// Intentar guardar el log en un bucle hasta que se logre
 			while (!appendOK) 
 			{
 				try
