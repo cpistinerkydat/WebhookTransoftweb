@@ -28,9 +28,24 @@ Una aplicación ASP.NET Core (.NET 9) para recibir y procesar notificaciones de e
 3. Utilizar herramientas como Postman para enviar una solicitud POST a:
    `http://localhost:[puerto]/api/transoftweb/notification`
 
-### Ejemplo de payload
+### Exponer el endpoint a internet usando ngrok
 
-```json
+Para probar el endpoint desde internet sin necesidad de un servidor, puedes usar ngrok:
+
+1. **Instalar ngrok**:
+   - Descargar desde [ngrok.com](https://ngrok.com/download)
+   - Extraer el archivo y seguir las instrucciones de registro
+
+2. **Ejecutar tu aplicación localmente**:dotnet run   Toma nota del puerto (por ejemplo, 5000)
+
+3. **Abrir un túnel con ngrok**:ngrok http 5000   Reemplaza "5000" con el puerto donde se ejecuta tu aplicación
+
+4. **Usar la URL proporcionada**:
+   ngrok te dará dos URLs (HTTP y HTTPS), como:https://abc123.ngrok.io -> http://localhost:5000
+5. **Enviar solicitudes al endpoint público**:https://abc123.ngrok.io/api/transoftweb/notification
+La ventaja de ngrok es que proporciona automáticamente HTTPS y es accesible desde cualquier lugar en internet, facilitando las pruebas con servicios externos que necesiten enviar webhooks a tu API.
+
+### Ejemplo de payload
 {
   "NotificationCode": "123",
   "Data": {
@@ -40,8 +55,6 @@ Una aplicación ASP.NET Core (.NET 9) para recibir y procesar notificaciones de e
     "StatusDate": "2024-06-01T14:30:00"
   }
 }
-```
-
 ## Licencia
 
 Este proyecto está bajo la Licencia MIT.
