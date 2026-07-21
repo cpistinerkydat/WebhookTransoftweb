@@ -5,7 +5,7 @@ Una aplicación ASP.NET Core (.NET 9) para recibir y procesar notificaciones de e
 ## Características
 
 - API endpoint para recibir notificaciones de estados de tracking
-- Registro automático de notificaciones recibidas en un archivo de log
+- Registro automático de notificaciones recibidas en un archivo de log (incluye el header `X-Transoft-Webhook-Secret`)
 - Modelo de datos estructurado para el procesamiento de notificaciones
 
 ## Tecnologías
@@ -44,6 +44,12 @@ Para probar el endpoint desde internet sin necesidad de un servidor, puedes usar
    ngrok te dará dos URLs (HTTP y HTTPS), como:https://abc123.ngrok.io -> http://localhost:5000
 5. **Enviar solicitudes al endpoint público**:https://abc123.ngrok.io/api/transoftweb/notification
 La ventaja de ngrok es que proporciona automáticamente HTTPS y es accesible desde cualquier lugar en internet, facilitando las pruebas con servicios externos que necesiten enviar webhooks a tu API.
+
+### Headers opcionales
+
+| Header | Descripción |
+|--------|-------------|
+| `X-Transoft-Webhook-Secret` | Valor de secreto enviado por el remitente del webhook. Se registra en el log y en la consola. |
 
 ### Ejemplo de payload
 {

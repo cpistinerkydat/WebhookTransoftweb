@@ -22,9 +22,11 @@ namespace WebhookTransoftweb.Controllers
 			};
 
 			var json = JsonSerializer.Serialize(payload, options);
-			
+
+			var webhookSecret = Request.Headers["X-Transoft-Webhook-Secret"].ToString();
+
 			var logPath = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "log.txt");
-			var logEntry = $"{DateTime.UtcNow:O} - Webhook recibido:\n{json}\n\n";
+			var logEntry = $"{DateTime.UtcNow:O} - Webhook recibido:\nX-Transoft-Webhook-Secret: {webhookSecret}\n{json}\n\n";
 
 			var appendOK = false;
 
@@ -44,7 +46,7 @@ namespace WebhookTransoftweb.Controllers
 				}	
 			}
 			
-			Console.WriteLine($"Webhook recibido: {json}");
+			Console.WriteLine($"Webhook recibido (X-Transoft-Webhook-Secret: {webhookSecret}): {json}");
 
 			return Ok(new { message = "Webhook recibido correctamente" });
 		}
