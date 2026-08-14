@@ -1,25 +1,25 @@
 # WebhookTransoftweb
 
-Una aplicaciÛn ASP.NET Core (.NET 9) para recibir y procesar notificaciones de estado de tracking vÌa webhook.
+Una aplicaci√≥n ASP.NET Core (.NET 9) para recibir y procesar notificaciones de estado de tracking v√≠a webhook.
 
-## CaracterÌsticas
+## Caracter√≠sticas
 
 - API endpoint para recibir notificaciones de estados de tracking
-- Registro autom·tico de notificaciones recibidas en un archivo de log (incluye el header `X-Transoft-Webhook-Secret`)
+- Registro autom√°tico de notificaciones recibidas en un archivo de log (incluye el header `X-Transoft-Webhook-Secret`)
 - Modelo de datos estructurado para el procesamiento de notificaciones
 
-## TecnologÌas
+## Tecnolog√≠as
 
 - ASP.NET Core Razor Pages (.NET 9)
 - C# 13.0
-- JSON para la serializaciÛn/deserializaciÛn de datos
+- JSON para la serializaci√≥n/deserializaci√≥n de datos
 
 ## Estructura del proyecto
 
 - `Controllers/WebhookController.cs`: Controlador que recibe las notificaciones webhook
 - `Models/WebhookTransoftweb/`: Modelos de datos para las notificaciones
 
-## CÛmo probar
+## C√≥mo probar
 
 ### Localmente
 
@@ -36,18 +36,18 @@ Para probar el endpoint desde internet sin necesidad de un servidor, puedes usar
    - Descargar desde [ngrok.com](https://ngrok.com/download)
    - Extraer el archivo y seguir las instrucciones de registro
 
-2. **Ejecutar tu aplicaciÛn localmente**:dotnet run   Toma nota del puerto (por ejemplo, 5000)
+2. **Ejecutar tu aplicaci√≥n localmente**:dotnet run   Toma nota del puerto (por ejemplo, 5000)
 
-3. **Abrir un t˙nel con ngrok**:ngrok http 5000   Reemplaza "5000" con el puerto donde se ejecuta tu aplicaciÛn
+3. **Abrir un t√∫nel con ngrok**:ngrok http 5000   Reemplaza "5000" con el puerto donde se ejecuta tu aplicaci√≥n
 
 4. **Usar la URL proporcionada**:
-   ngrok te dar· dos URLs (HTTP y HTTPS), como:https://abc123.ngrok.io -> http://localhost:5000
-5. **Enviar solicitudes al endpoint p˙blico**:https://abc123.ngrok.io/api/transoftweb/notification
-La ventaja de ngrok es que proporciona autom·ticamente HTTPS y es accesible desde cualquier lugar en internet, facilitando las pruebas con servicios externos que necesiten enviar webhooks a tu API.
+   ngrok te dar√° dos URLs (HTTP y HTTPS), como:https://abc123.ngrok.io -> http://localhost:5000
+5. **Enviar solicitudes al endpoint p√∫blico**:https://abc123.ngrok.io/api/transoftweb/notification
+La ventaja de ngrok es que proporciona autom√°ticamente HTTPS y es accesible desde cualquier lugar en internet, facilitando las pruebas con servicios externos que necesiten enviar webhooks a tu API.
 
 ### Headers opcionales
 
-| Header | DescripciÛn |
+| Header | Descripci√≥n |
 |--------|-------------|
 | `X-Transoft-Webhook-Secret` | Valor de secreto enviado por el remitente del webhook. Se registra en el log y en la consola. |
 
@@ -58,10 +58,12 @@ La ventaja de ngrok es que proporciona autom·ticamente HTTPS y es accesible desd
     "TrackingCode": "ABC123",
     "Status": "Delivered",
     "StatusDescription": "Entregado en domicilio",
-    "StatusDate": "2024-06-01T14:30:00"
+    "StatusDate": "2024-06-01T14:30:00",
+    "ShipmentId": "...",
+    "EventId": "..."
   }
 }
 
 ## Licencia
 
-Este proyecto est· bajo la Licencia MIT.
+Este proyecto est√° bajo la Licencia MIT.
