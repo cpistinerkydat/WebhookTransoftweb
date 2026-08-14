@@ -30,7 +30,8 @@ Enviar un POST con un payload JSON a `http://localhost:<puerto>/api/transoftweb/
     "Status": "Delivered",
     "StatusDescription": "Entregado en domicilio",
     "StatusDate": "2024-06-01T14:30:00",
-    "ShipmentId": "..."
+    "ShipmentId": "...",
+    "EventId": "..."
   }
 }
 ```
@@ -49,5 +50,5 @@ Para exponer el endpoint local a internet y probar el envío real de webhooks, u
   - `HomeController.cs` y la carpeta `Views/` son el scaffold por defecto sin modificar (Index/Privacy/Error) y en general pueden ignorarse salvo que la tarea sea específicamente sobre ellos.
 - **Los modelos** están en `Models/WebhookTransoftweb/` pero usan el namespace `Models.WebhookTransoftweb` — notar que esto difiere del namespace raíz del proyecto (`WebhookTransoftweb`), por lo que el import de estos tipos es `using Models.WebhookTransoftweb;`, no `using WebhookTransoftweb.Models.WebhookTransoftweb;`.
   - `WebhookTrackingStatusInfo`: payload de nivel superior — `NotificationCode` + `Data`.
-  - `WebhookTrackingStatusData`: el cuerpo de la notificación — `TrackingCode`, `Status`, `StatusDescription`, `StatusDate`, `ShipmentId`. Todas las propiedades son `required`, así que cualquier payload al que le falte un campo va a fallar el model binding.
+  - `WebhookTrackingStatusData`: el cuerpo de la notificación — `TrackingCode`, `Status`, `StatusDescription`, `StatusDate`, `ShipmentId`, `EventId`. Todas las propiedades son `required`, así que cualquier payload al que le falte un campo va a fallar el model binding.
   - `Models/ErrorViewModel.cs` no tiene relación — pertenece a la página de error del scaffold de MVC, en el namespace `WebhookTransoftweb.Models`.
