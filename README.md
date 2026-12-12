@@ -58,6 +58,7 @@ La ventaja de ngrok es que proporciona automáticamente HTTPS y es accesible des
     "TrackingCode": "ABC123",
     "Status": "Delivered",
     "StatusDescription": "Entregado en domicilio",
+    "StatusComment": "Recibió el portero",
     "StatusDate": "2024-06-01T14:30:00",
     "ShipmentId": "...",
     "EventId": "..."

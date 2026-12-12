@@ -9,5 +9,6 @@ namespace Models.WebhookTransoftweb
 		public required string StatusDate { get; set; }
 		public required string ShipmentId { get; set; }
 		public required string EventId { get; set; }
+		public string? StatusComment { get; set; }
 	}
 }
