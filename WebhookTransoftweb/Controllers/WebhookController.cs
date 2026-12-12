@@ -4,11 +4,13 @@ using System.Text;
 using System.Text.Encodings.Web;
 using System.Text.Json;
 using System.Text.Unicode;
+using WebhookTransoftweb.Filters;
 
 namespace WebhookTransoftweb.Controllers
 {
 	[ApiController]
 	[Route("api/transoftweb/notification")]
+	[TypeFilter(typeof(TransoftwebWebhookSecretFilter))]
 	public class WebhookController : ControllerBase
 	{
 		[HttpPost]
@@ -23,10 +25,10 @@ namespace WebhookTransoftweb.Controllers
 
 			var json = JsonSerializer.Serialize(payload, options);
 
-			var webhookSecret = Request.Headers["X-Transoft-Webhook-Secret"].ToString();
-
+			// El header X-Transoft-Webhook-Secret ya fue validado por TransoftwebWebhookSecretFilter
+			// y nunca se escribe en el log ni en la consola.
 			var logPath = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "log.txt");
-			var logEntry = $"{DateTime.UtcNow:O} - Webhook recibido:\nX-Transoft-Webhook-Secret: {webhookSecret}\n{json}\n\n";
+			var logEntry = $"{DateTime.UtcNow:O} - Webhook recibido:\n{json}\n\n";
 
 			var appendOK = false;
 
@@ -46,7 +48,7 @@ namespace WebhookTransoftweb.Controllers
 				}	
 			}
 			
-			Console.WriteLine($"Webhook recibido (X-Transoft-Webhook-Secret: {webhookSecret}): {json}");
+			Console.WriteLine($"Webhook recibido: {json}");
 
 			return Ok(new { message = "Webhook recibido correctamente" });
 		}

@@ -20,7 +20,7 @@ Puertos por defecto (según `WebhookTransoftweb/Properties/launchSettings.json`)
 
 ### Probar el webhook manualmente
 
-Enviar un POST con un payload JSON a `http://localhost:<puerto>/api/transoftweb/notification`, por ejemplo con Postman o curl:
+Enviar un POST con un payload JSON a `http://localhost:<puerto>/api/transoftweb/notification`, por ejemplo con Postman o curl, incluyendo el header `X-Transoft-Webhook-Secret` con el mismo valor que `Transoftweb:WebhookSecret` (sin él, la respuesta es 401, o 503 si el secreto no está configurado):
 
 ```json
 {
@@ -45,6 +45,7 @@ Para exponer el endpoint local a internet y probar el envío real de webhooks, u
 - `Program.cs` es el template estándar de minimal hosting (`AddControllersWithViews`, ruta MVC por defecto `{controller=Home}/{action=Index}/{id?}`) — no se agregaron servicios ni middleware personalizados.
 - **`Controllers/WebhookController.cs`** es la lógica real de la aplicación:
   - Ruta: `[Route("api/transoftweb/notification")]`, una única acción `[HttpPost]` llamada `Receive`.
+  - Antes del model binding, `Filters/TransoftwebWebhookSecretFilter.cs` (aplicado con `[TypeFilter]`) compara el header `X-Transoft-Webhook-Secret` en tiempo constante con la configuración `Transoftweb:WebhookSecret` (User Secrets en desarrollo, `Transoftweb__WebhookSecret` en servidor; nunca en `appsettings*.json`). Si falta o no coincide → 401; si el secreto no está configurado → 503 para todo. El valor del secreto nunca debe escribirse en el log ni en la consola.
   - Bindea el cuerpo del request a `WebhookTrackingStatusInfo`.
   - Re-serializa el payload a JSON indentado y lo agrega, con timestamp UTC, a `log.txt` en `AppDomain.CurrentDomain.BaseDirectory` (es decir, la carpeta de salida del build junto al ejecutable, no la raíz del repo).
   - La escritura del log está envuelta en un `while` que reintenta ante `IOException` cada 100ms hasta lograrlo — no tiene límite de reintentos, por lo que un archivo de log bloqueado/inaccesible de forma persistente dejaría el request colgado indefinidamente. Tener esto en cuenta antes de cambiar la estrategia de logging.
